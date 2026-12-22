@@ -1,0 +1,105 @@
+
+
+// NOCTERRA CUSTOM CURSOR
+
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+
+    const cursor = document.createElement("div");
+    cursor.className = "custom-cursor";
+
+    const ring = document.createElement("div");
+    ring.className = "cursor-ring";
+
+    document.body.appendChild(cursor);
+    document.body.appendChild(ring);
+
+    let lastParticle = 0;
+
+    document.addEventListener("pointermove", (e) => {
+
+        const x = e.clientX;
+        const y = e.clientY;
+
+        cursor.style.left = x + "px";
+        cursor.style.top = y + "px";
+        ring.style.left = x + "px";
+        ring.style.top = y + "px";
+
+        
+
+        const now = Date.now();
+
+        if (now - lastParticle > 35) {
+
+            const particle = document.createElement("div");
+            particle.className = "cursor-particle";
+
+            particle.style.left = (x + Math.random() * 8 - 4) + "px";
+            particle.style.top = (y + Math.random() * 8 - 4) + "px";
+
+            document.body.appendChild(particle);
+
+            particle.addEventListener("animationend", () => {
+                particle.remove();
+            });
+
+            lastParticle = now;
+        }
+    });
+        document.addEventListener("click", () => {
+        ring.classList.remove("clicking");
+
+        void ring.offsetWidth;
+
+        ring.classList.add("clicking");
+    });
+    document.querySelectorAll("a, button").forEach((element) => {
+
+        element.addEventListener("mouseenter", () => {
+            ring.classList.add("hovering");
+        });
+
+        element.addEventListener("mouseleave", () => {
+            ring.classList.remove("hovering");
+        });
+
+    }); 
+
+}
+
+// ACTIVE SECTION HIGHLIGHTING
+
+const sections = document.querySelectorAll(
+    "#home, #community, #games, #admins"
+);
+
+const navLinks = document.querySelectorAll("header nav a");
+
+function highlightNavigation() {
+    let current = "home";
+
+    sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= 150) {
+            current = section.id;
+        }
+    });
+
+    if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5
+    ) {
+        current = "admins";
+    }
+
+    navLinks.forEach((link) => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + current
+        );
+    });
+}
+
+window.addEventListener("scroll", highlightNavigation);
+window.addEventListener("resize", highlightNavigation);
+
+highlightNavigation();
