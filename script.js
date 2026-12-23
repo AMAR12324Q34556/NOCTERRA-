@@ -103,3 +103,42 @@ window.addEventListener("scroll", highlightNavigation);
 window.addEventListener("resize", highlightNavigation);
 
 highlightNavigation();
+
+
+// NOCTERRA AI LOADING SYSTEM
+
+const aiLoader = document.getElementById("ai-loader");
+const aiBar = document.getElementById("ai-progress-bar");
+const aiPercentage = document.getElementById("ai-percentage");
+const aiMessage = document.getElementById("ai-message");
+
+let aiProgress = 0;
+
+const aiInterval = setInterval(() => {
+    aiProgress++;
+
+    aiBar.style.width = aiProgress + "%";
+    aiPercentage.textContent = aiProgress + "%";
+
+    if (aiProgress < 20) {
+        aiMessage.textContent = "INITIALIZING CORE...";
+    } else if (aiProgress < 40) {
+        aiMessage.textContent = "ESTABLISHING CONNECTION...";
+    } else if (aiProgress < 60) {
+        aiMessage.textContent = "LOADING COMMUNITY DATA...";
+    } else if (aiProgress < 80) {
+        aiMessage.textContent = "ACTIVATING INTERFACE...";
+    } else if (aiProgress < 100) {
+        aiMessage.textContent = "ACCESS GRANTED...";
+    }
+
+    if (aiProgress >= 100) {
+        clearInterval(aiInterval);
+
+        aiMessage.textContent = "WELCOME TO NOCTERRA";
+
+        setTimeout(() => {
+            aiLoader.classList.add("hidden");
+        }, 700);
+    }
+}, 30);

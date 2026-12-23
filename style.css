@@ -615,3 +615,161 @@ header nav a.active::after {
 .hero .join-button {
     margin-top: 20px;
 }
+
+/* NOCTERRA AI LOADING SCREEN */
+
+#ai-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background: radial-gradient(circle, #241014, #080808 65%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #E04B58;
+    transition: opacity 0.8s ease;
+}
+
+.hud-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#8E263815 1px, transparent 1px),
+        linear-gradient(90deg, #8E263815 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.ai-status {
+    position: absolute;
+    top: 40px;
+    font-size: 12px;
+    letter-spacing: 5px;
+    animation: aiPulse 1.5s infinite alternate;
+}
+
+.ai-core {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hud-ring {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.ring-one {
+    inset: 0;
+    border: 3px dashed #E04B58;
+    animation: aiRotate 12s linear infinite;
+}
+
+.ring-two {
+    inset: 15px;
+    border: 2px solid #8E2638;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    animation: aiRotate 5s linear infinite reverse;
+}
+
+.ring-three {
+    inset: 30px;
+    border: 5px solid #E04B58;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation: aiRotate 3s linear infinite;
+    box-shadow: 0 0 15px #8E2638;
+}
+
+.ring-four {
+    inset: 48px;
+    border: 2px dashed #E04B58;
+    animation: aiRotate 8s linear infinite reverse;
+}
+
+.core-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 65px;
+    font-weight: bold;
+    text-shadow: 0 0 25px #E04B58;
+    animation: aiPulse 1.5s infinite alternate;
+}
+
+.core-scan {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #E04B58;
+    box-shadow: 0 0 20px #E04B58;
+    animation: aiScan 2s ease-in-out infinite alternate;
+}
+
+.ai-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    letter-spacing: 8px;
+    margin-top: 30px;
+    text-shadow: 0 0 20px #8E2638;
+}
+
+#ai-message {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+.ai-progress {
+    width: 260px;
+    height: 5px;
+    background: #241014;
+    border: 1px solid #8E2638;
+    margin-top: 25px;
+}
+
+#ai-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #E04B58;
+    box-shadow: 0 0 15px #E04B58;
+    transition: width 0.1s linear;
+}
+
+#ai-percentage {
+    margin-top: 12px;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.ai-footer {
+    position: absolute;
+    bottom: 30px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    opacity: 0.6;
+}
+
+@keyframes aiRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes aiPulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+@keyframes aiScan {
+    from { top: 15%; }
+    to { top: 85%; }
+}
+
+#ai-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
