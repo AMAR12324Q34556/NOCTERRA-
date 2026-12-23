@@ -40,7 +40,7 @@ nav a {
     color: #F2DADA;
     text-decoration: none;
     font-size: 14px;
-    trans: 0.3s;
+    transition: 0.3s;
 }
 
 nav a:hover {
@@ -1270,4 +1270,141 @@ header nav a.active::after {
     border: 1px solid #E04B58;
     background: rgba(142, 38, 56, 0.15);
     box-shadow: 0 0 12px rgba(224, 75, 88, 0.2);
+}
+
+/* HOLOGRAPHIC COMMUNITY CARDS */
+
+.community-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg, #241014, #080808
+    );
+    border: 1px solid #8E2638;
+    border-radius: 0;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+/* FUTURISTIC CORNERS */
+
+.community-card::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 30px;
+    height: 25px;
+    border-top: 2px solid #E04B58;
+    border-left: 2px solid #E04B58;
+    pointer-events: none;
+}
+
+.community-card::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 30px;
+    height: 25px;
+    border-bottom: 2px solid #E04B58;
+    border-right: 2px solid #E04B58;
+    pointer-events: none;
+}
+
+/* HOLOGRAPHIC HOVER */
+
+.community-card:hover {
+    transform: perspective(900px)
+               translateY(-10px)
+               rotateX(5deg);
+    border-color: #E04B58;
+    box-shadow:
+        0 0 20px #8E263850,
+        inset 0 0 25px #8E263825;
+}
+
+/* GLOWING ICONS */
+
+.community-icon {
+    transition: transform 0.4s ease,
+                filter 0.4s ease;
+}
+
+.community-card:hover .community-icon {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 12px #E04B58);
+}
+
+/* ANIMATED ENERGY LINE */
+
+.community-card h3::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #E04B58;
+    margin: 15px auto;
+    box-shadow: 0 0 10px #E04B58;
+    transition: width 0.4s ease;
+}
+
+.community-card:hover h3::after {
+    width: 80%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .community-card,
+    .community-icon {
+        transition: none;
+    }
+
+    .community-card:hover {
+        transform: none;
+    }
+}
+
+/* COMMUNITY HOLOGRAPHIC SCANNER */
+
+.community-card {
+    background-image:
+        linear-gradient(
+            180deg,
+            transparent 40%,
+            rgba(224, 75, 88, 0.12) 50%,
+            transparent 60%
+        ),
+        linear-gradient(145deg, #241014, #080808);
+
+    background-size: 100% 300%, 100% 100%;
+    background-repeat: no-repeat;
+    animation: communityScan 5s linear infinite;
+}
+
+@keyframes communityScan {
+    from {
+        background-position: 0 100%, 0 0;
+    }
+    to {
+        background-position: 0 0%, 0 0;
+    }
+}
+
+.community-card:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.community-card:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.community-card:nth-child(4) {
+    animation-delay: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .community-card {
+        animation: none;
+    }
 }
