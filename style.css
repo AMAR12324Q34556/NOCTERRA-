@@ -1092,3 +1092,182 @@ header nav a.active::after {
         display: none;
     }
 }
+
+/* NOCTERRA HOLOGRAPHIC NAVIGATION */
+
+.hud-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 7%;
+    background: linear-gradient(
+        110deg,
+        rgba(36, 16, 20, 0.95),
+        rgba(8, 8, 8, 0.90)
+    );
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid #8E2638;
+    box-shadow: 0 5px 25px rgba(142, 38, 56, 0.15);
+}
+
+/* NOCTERRA BRAND */
+
+.hud-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hud-brand .logo {
+    margin: 0;
+    color: #E04B58;
+    text-shadow: 0 0 15px #8E2638;
+}
+
+/* SYSTEM ONLINE INDICATOR */
+
+.nav-system-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #E04B58;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E04B58;
+    box-shadow: 0 0 10px #E04B58;
+    animation: navPulse 1.5s infinite alternate;
+}
+
+@keyframes navPulse {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* NAVIGATION LINKS */
+
+.hud-header nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hud-header nav a {
+    position: relative;
+    padding: 12px 16px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.hud-header nav a:hover,
+.hud-header nav a.active {
+    color: #E04B58;
+    background: rgba(142, 38, 56, 0.15);
+    border-color: rgba(224, 75, 88, 0.4);
+    text-shadow: 0 0 10px #E04B58;
+    box-shadow: inset 0 0 15px #8E263820;
+}
+
+/* HUD CORNERS */
+
+.nav-corner-left,
+.nav-corner-right {
+    position: absolute;
+    top: 8px;
+    width: 35px;
+    height: 25px;
+    pointer-events: none;
+}
+
+.nav-corner-left {
+    left: 12px;
+    border-top: 2px solid #E04B58;
+    border-left: 2px solid #E04B58;
+}
+
+.nav-corner-right {
+    right: 12px;
+    border-top: 2px solid #E04B58;
+    border-right: 2px solid #E04B58;
+}
+
+/* CENTRAL ENERGY CORE */
+
+.nav-core {
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: #E04B58;
+    box-shadow: 0 0 15px #E04B58;
+    clip-path: polygon(
+        5% 0, 95% 0,
+        100% 100%, 0 100%
+    );
+    pointer-events: none;
+    animation: navPulse 2s infinite alternate;
+}
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 700px) {
+    .hud-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 10px;
+    }
+
+    .hud-brand {
+        align-items: center;
+    }
+
+    .hud-header nav {
+        gap: 4px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hud-header nav a {
+        font-size: 10px;
+        padding: 8px;
+        letter-spacing: 0.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot,
+    .nav-core {
+        animation: none;
+    }
+}
+
+/* REMOVE OLD NAVIGATION UNDERLINE */
+
+.hud-header nav a::after {
+    display: none;
+}
+
+.hud-header nav a {
+    border-bottom: 1px solid transparent;
+}
+
+.hud-header nav a.active,
+.hud-header nav a:hover {
+    border: 1px solid #E04B58;
+    background: rgba(142, 38, 56, 0.15);
+    box-shadow: 0 0 12px rgba(224, 75, 88, 0.2);
+}
