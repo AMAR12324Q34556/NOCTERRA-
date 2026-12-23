@@ -773,3 +773,322 @@ header nav a.active::after {
     pointer-events: none;
     visibility: hidden;
 }
+
+/* NOCTERRA JARVIS HUD INTERFACE */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero > :not(.jarvis-hud) {
+    position: relative;
+    z-index: 2;
+}
+
+.jarvis-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    color: #E04B58;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* DIGITAL GRID */
+
+.hud-background {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#8E263818 1px, transparent 1px),
+        linear-gradient(90deg, #8E263818 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+/* FUTURISTIC CORNERS */
+
+.hud-corner {
+    position: absolute;
+    width: 90px;
+    height: 65px;
+    border-color: #E04B58;
+    border-style: solid;
+    border-width: 0;
+    filter: drop-shadow(0 0 5px #E04B58);
+}
+
+.top-left {
+    top: 25px;
+    left: 25px;
+    border-top-width: 3px;
+    border-left-width: 3px;
+}
+
+.top-right {
+    top: 25px;
+    right: 25px;
+    border-top-width: 3px;
+    border-right-width: 3px;
+}
+
+.bottom-left {
+    bottom: 25px;
+    left: 25px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+}
+
+.bottom-right {
+    bottom: 25px;
+    right: 25px;
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+}
+
+/* HOLOGRAPHIC RINGS */
+
+.hud-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.35;
+}
+
+.circle-outer {
+    width: min(520px, 85vw);
+    aspect-ratio: 1;
+    border: 2px dashed #E04B58;
+    animation: hudRotate 35s linear infinite;
+}
+
+.circle-middle {
+    width: min(460px, 75vw);
+    aspect-ratio: 1;
+    border: 2px solid #8E2638;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    animation: hudRotate 20s linear infinite reverse;
+}
+
+.circle-inner {
+    width: min(400px, 65vw);
+    aspect-ratio: 1;
+    border: 1px solid #E04B58;
+}
+
+@keyframes hudRotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* SYSTEM INDICATORS */
+
+.hud-top-left {
+    position: absolute;
+    top: 45px;
+    left: 50px;
+}
+
+.hud-top-right {
+    position: absolute;
+    top: 45px;
+    right: 50px;
+    animation: hudBlink 2s infinite alternate;
+}
+
+.hud-bottom-left {
+    position: absolute;
+    bottom: 45px;
+    left: 50px;
+}
+
+.hud-bottom-right {
+    position: absolute;
+    bottom: 45px;
+    right: 50px;
+}
+
+/* SIDE PANELS */
+
+.hud-left-panel {
+    position: absolute;
+    top: 30%;
+    left: 50px;
+    line-height: 2;
+}
+
+.hud-right-panel {
+    position: absolute;
+    top: 30%;
+    right: 50px;
+    text-align: right;
+    line-height: 2;
+}
+
+.hud-bars {
+    width: 120px;
+    height: 20px;
+    margin-top: 15px;
+    background: repeating-linear-gradient(
+        90deg,
+        #E04B58 0px,
+        #E04B58 8px,
+        transparent 8px,
+        transparent 13px
+    );
+    animation: hudBlink 1.5s infinite alternate;
+}
+
+.hud-right-panel .hud-bars {
+    margin-left: auto;
+}
+
+@keyframes hudBlink {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* SCANNING LINE */
+
+.hud-scanner {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 2px;
+    background: #E04B58;
+    box-shadow: 0 0 20px #E04B58;
+    opacity: 0.15;
+    animation: hudScan 7s linear infinite;
+}
+
+@keyframes hudScan {
+    from { top: 0; }
+    to { top: 100%; }
+}
+
+/* FUTURISTIC JOIN BUTTON */
+
+.hero .join-button {
+    background: #241014;
+    border: 1px solid #E04B58;
+    letter-spacing: 4px;
+    padding: 18px 40px;
+    box-shadow: 0 0 15px #8E263840;
+}
+
+.hero .join-button:hover {
+    background: #8E2638;
+    box-shadow: 0 0 30px #E04B58;
+}
+
+/* RESPONSIVE HUD */
+
+@media (max-width: 900px) {
+    .hud-left-panel,
+    .hud-right-panel {
+        display: none;
+    }
+
+    .jarvis-hud {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hud-corner {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jarvis-hud * {
+        animation: none !important;
+    }
+}   
+
+/* JARVIS HUD FINISHING TOUCHES */
+
+.circle-outer {
+    width: min(650px, 85vw);
+}
+
+.circle-middle {
+    width: min(580px, 75vw);
+}
+
+.circle-inner {
+    width: min(510px, 65vw);
+}
+
+/* ANGULAR CIRCUIT LINES */
+
+.jarvis-hud::before,
+.jarvis-hud::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 18%;
+    height: 35px;
+    background: #E04B58;
+    opacity: 0.45;
+    clip-path: polygon(
+        0 0, 55% 0, 75% 90%,
+        100% 90%, 100% 96%,
+        74% 96%, 54% 6%, 0 6%
+    );
+}
+
+.jarvis-hud::before {
+    left: 30px;
+}
+
+.jarvis-hud::after {
+    right: 30px;
+    transform: scaleX(-1);
+}
+
+/* ANGULAR DISCORD BUTTON */
+
+.hero .join-button {
+    border: none;
+    background: #E04B58;
+    clip-path: polygon(
+        15px 0, 100% 0,
+        100% calc(100% - 15px),
+        calc(100% - 15px) 100%,
+        0 100%, 0 15px
+    );
+    isolation: isolate;
+}
+
+.hero .join-button::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: #241014;
+    clip-path: inherit;
+    z-index: -1;
+    transition: background 0.3s ease;
+}
+
+.hero .join-button:hover::before {
+    background: #8E2638;
+}
+
+@media (max-width: 900px) {
+    .jarvis-hud::before,
+    .jarvis-hud::after {
+        display: none;
+    }
+}
