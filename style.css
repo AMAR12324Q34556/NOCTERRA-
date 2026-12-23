@@ -1408,3 +1408,237 @@ header nav a.active::after {
         animation: none;
     }
 }
+
+/* NOCTERRA HOLOGRAPHIC GAMING CARDS */
+
+.games-container {
+    counter-reset: game-number;
+}
+
+.game-card {
+    counter-increment: game-number;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #8E2638;
+    border-radius: 0;
+    background: linear-gradient(
+        145deg, #241014, #080808
+    );
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+/* AUTOMATIC GAME IDENTIFICATION */
+
+.game-card::before {
+    content: "GAME // " counter(game-number, decimal-leading-zero);
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+    padding: 6px 10px;
+    background: rgba(8, 8, 8, 0.85);
+    border: 1px solid #8E2638;
+    color: #E04B58;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    pointer-events: none;
+}
+
+/* CINEMATIC IMAGE EFFECT */
+
+.game-card img {
+    transition: transform 0.5s ease,
+                filter 0.5s ease;
+    filter: brightness(0.8);
+}
+
+.game-card:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.1);
+}
+
+/* HOLOGRAPHIC HOVER */
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #E04B58;
+    box-shadow: 0 0 25px #8E263860;
+}
+
+/* FUTURISTIC ENERGY LINE */
+
+.game-card h3::after {
+    content: "";
+    display: block;
+    width: 35px;
+    height: 2px;
+    background: #E04B58;
+    margin: 12px auto;
+    box-shadow: 0 0 10px #E04B58;
+    transition: width 0.4s ease;
+}
+
+.game-card:hover h3::after {
+    width: 75%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card,
+    .game-card img,
+    .game-card h3::after {
+        transition: none;
+    }
+
+    .game-card:hover,
+    .game-card:hover img {
+        transform: none;
+    }
+}
+
+/* NOCTERRA HOLOGRAPHIC ADMIN CARDS */
+
+.admin-container {
+    align-items: stretch;
+}
+
+.admin-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: 35px 25px;
+    background: linear-gradient(145deg, #241014, #080808);
+    border: 1px solid #8E2638;
+    border-radius: 0;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+/* FUTURISTIC CORNERS */
+
+.admin-card::before,
+.admin-card::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 25px;
+    pointer-events: none;
+}
+
+.admin-card::before {
+    top: 8px;
+    left: 8px;
+    border-top: 2px solid #E04B58;
+    border-left: 2px solid #E04B58;
+}
+
+.admin-card::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 2px solid #E04B58;
+    border-right: 2px solid #E04B58;
+}
+
+/* PROFILE PICTURE AND ROTATING RING */
+
+.admin-avatar {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.admin-avatar .admin-image {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #E04B58;
+    margin: 0;
+    box-shadow: 0 0 15px #8E2638;
+}
+
+.admin-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px dashed #E04B58;
+    border-radius: 50%;
+    animation: adminRing 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes adminRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ADMIN ROLE */
+
+.admin-card > span {
+    color: #E04B58;
+    border: 1px solid #8E2638;
+    background: #241014;
+    padding: 7px 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.admin-card p {
+    flex-grow: 1;
+}
+
+/* ENERGY LINE */
+
+.admin-energy {
+    width: 60%;
+    height: 2px;
+    margin: 20px auto 15px;
+    background: #E04B58;
+    box-shadow: 0 0 12px #E04B58;
+    transition: width 0.4s ease;
+}
+
+/* AUTHORIZATION STATUS */
+
+.admin-status {
+    color: #E04B58;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* HOVER EFFECT */
+
+.admin-card:hover {
+    transform: translateY(-8px);
+    border-color: #E04B58;
+    box-shadow: 0 0 25px #8E263850;
+}
+
+.admin-card:hover .admin-energy {
+    width: 90%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-avatar::before {
+        animation: none;
+    }
+
+    .admin-card,
+    .admin-energy {
+        transition: none;
+    }
+
+    .admin-card:hover {
+        transform: none;
+    }
+}
