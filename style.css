@@ -1642,3 +1642,269 @@ header nav a.active::after {
         transform: none;
     }
 }   
+
+/* MOBILE HAMBURGER BUTTON */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 700px) {
+
+    .mobile-menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: #241014;
+        border: 1px solid #E04B58;
+        box-shadow: 0 0 10px #8E263850;
+    }
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: #E04B58;
+        box-shadow: 0 0 5px #E04B58;
+    }
+}
+
+/* MOBILE HUD NAVIGATION */
+
+@media (max-width: 700px) {
+
+    .hud-header {
+        position: sticky;
+        top: 0;
+        padding: 15px 20px;
+        z-index: 1000;
+        overflow: visible;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .hud-header .logo {
+        font-size: 20px;
+        letter-spacing: 3px;
+    }
+
+    .hud-header .mobile-menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    .hud-header #mobile-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        background: #080808;
+        border-bottom: 1px solid #E04B58;
+        box-shadow: 0 10px 25px #8E263850;
+    }
+
+    .hud-header #mobile-nav.open {
+        display: flex;
+    }
+
+    .hud-header #mobile-nav a {
+        display: block;
+        padding: 14px;
+        text-align: center;
+        border: 1px solid #8E2638;
+        background: #241014;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+}
+
+/* MOBILE ADMIN OPTIMIZATION */
+
+@media (max-width: 700px) {
+
+    .admins {
+        padding: 60px 20px;
+        box-sizing: border-box;
+    }
+
+    .admins h2 {
+        font-size: clamp(20px, 6vw, 28px);
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-container {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 350px;
+        gap: 25px;
+        margin: 30px auto;
+    }
+
+    .admin-card {
+        width: 100%;
+        min-width: 0;
+        padding: 30px 20px;
+        box-sizing: border-box;
+    }
+}
+
+/* MOBILE TWO-COLUMN LAYOUT FIX */
+
+@media (min-width: 341px) and (max-width: 700px) {
+
+    .community .community-container,
+    .games .games-container {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .community-card,
+    .game-card {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 8px;
+        box-sizing: border-box;
+    }
+
+    .community-card h3,
+    .game-card h3 {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .game-card img {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+    }
+}
+
+/* MOBILE JARVIS HOMEPAGE */
+
+@media (max-width: 700px) {
+
+    .hero {
+        min-height: 75svh;
+        padding: 80px 20px;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    .hero h1 {
+        font-size: clamp(24px, 7vw, 40px);
+        letter-spacing: 1px;
+        line-height: 1.4;
+    }
+
+    .hero .subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .hero .description {
+        font-size: 13px;
+        line-height: 1.8;
+        max-width: 100%;
+    }
+
+    /* HUD CIRCLES */
+
+    .circle-outer {
+        width: 85vw;
+        height: 85vw;
+    }
+
+    .circle-middle {
+        width: 75vw;
+        height: 75vw;
+    }
+
+    .circle-inner {
+        width: 65vw;
+        height: 65vw;
+    }
+
+    /* HUD CORNERS */
+
+    .hud-corner {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* SYSTEM PANELS */
+
+    .hud-left-panel,
+    .hud-right-panel {
+        display: none;
+    }
+
+    .hud-top-left,
+    .hud-top-right,
+    .hud-bottom-left,
+    .hud-bottom-right {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    /* JOIN DISCORD */
+
+    .hero .join-button {
+        padding: 14px 25px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+}
+
+/* MOBILE AI LOADING SCREEN */
+
+@media (max-width: 700px) {
+
+    .ai-core {
+        width: 200px;
+        height: 200px;
+    }
+
+    .core-logo {
+        font-size: 50px;
+    }
+
+    .ai-title {
+        font-size: 25px;
+        letter-spacing: 5px;
+    }
+
+    .ai-status {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .ai-progress {
+        width: 75vw;
+        max-width: 260px;
+    }
+
+    #ai-message {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+
+    .ai-footer {
+        font-size: 8px;
+        letter-spacing: 2px;
+        text-align: center;
+        padding: 0 15px;
+    }
+}

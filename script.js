@@ -142,3 +142,30 @@ const aiInterval = setInterval(() => {
         }, 700);
     }
 }, 30);
+
+// NOCTERRA MOBILE MENU
+
+(() => {
+    const menuToggle = document.querySelector(".mobile-menu-toggle");
+    const mobileNav = document.getElementById("mobile-nav");
+
+    if (!menuToggle || !mobileNav) return;
+
+    function closeMenu() {
+        mobileNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    mobileNav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeMenu();
+    });
+})();
