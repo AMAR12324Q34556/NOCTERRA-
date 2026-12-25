@@ -70,7 +70,7 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
 // ACTIVE SECTION HIGHLIGHTING
 
 const sections = document.querySelectorAll(
-    "#home, #community, #games, #admins"
+    "#home, #community, #games, #admins, #partnerships"
 );
 
 const navLinks = document.querySelectorAll("header nav a");
@@ -88,7 +88,7 @@ function highlightNavigation() {
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 5
     ) {
-        current = "admins";
+        current = "partnerships";
     }
 
     navLinks.forEach((link) => {

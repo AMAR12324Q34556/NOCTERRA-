@@ -1,0 +1,552 @@
+
+/* ECLIPSE ALLIANCE */
+
+
+
+/* HEADER */
+
+.alliance-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 5%;
+    background: #080808;
+    border-bottom: 1px solid #8E2638;
+}
+
+.brand {
+    color: #E04B58;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-decoration: none;
+}
+
+.system-status {
+    color: #E04B58;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.back-home {
+    color: #F2DADA;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #E04B58;
+}
+
+/* COSMIC BACKGROUND */
+
+.eclipse-alliance {
+    position: relative;
+    isolation: isolate;
+    min-height: 90vh;
+    overflow: hidden;
+    padding: 70px 25px 40px;
+}
+
+.crimson-atmosphere,
+.gold-atmosphere {
+    position: absolute;
+    top: 0;
+    width: 60%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.crimson-atmosphere {
+    left: 0;
+    background: radial-gradient(
+        ellipse at 25% 45%,
+        #680b20 0%,
+        #240810 35%,
+        transparent 75%
+    );
+}
+
+.gold-atmosphere {
+    right: 0;
+    background: radial-gradient(
+        ellipse at 75% 45%,
+        #59452b 0%,
+        #211b13 35%,
+        transparent 75%
+    );
+}
+
+.cosmic-stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 80px 100px, #E04B58, transparent),
+        radial-gradient(1px 1px at 150px 60px, #DCC7A5, transparent),
+        radial-gradient(2px 2px at 190px 180px, #fff, transparent);
+    background-size: 250px 250px;
+    opacity: 0.5;
+}
+
+/* PAGE HEADING */
+
+.alliance-heading {
+    text-align: center;
+    position: relative;
+}
+
+.protocol {
+    color: #E04B58;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.alliance-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 60px);
+    letter-spacing: 6px;
+    color: #F2DADA;
+    text-shadow: 0 0 30px #E04B5840;
+}
+
+.alliance-tagline {
+    margin-top: 20px;
+    color: #DCC7A5;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+/* SERVER LAYOUT */
+
+.alliance-container {
+    display: grid;
+    grid-template-columns: 1fr 200px 1fr;
+    align-items: center;
+    max-width: 1150px;
+    margin: 80px auto 50px;
+}
+
+.server {
+    text-align: center;
+    min-width: 0;
+}
+
+.nocterra-server {
+    --accent: #E04B58;
+}
+
+.astralix-server {
+    --accent: #DCC7A5;
+}
+
+/* SERVER ICONS */
+
+.server-emblem {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.server-emblem img {
+    width: 85%;
+    height: 85%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 40px var(--accent);
+    transition: transform 0.5s;
+}
+
+.server-emblem:hover img {
+    transform: scale(1.05);
+}
+
+.orbit-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-ring-secondary {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid transparent;
+    border-top-color: var(--accent);
+    border-bottom-color: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* SERVER INFORMATION */
+
+.server-label {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.server h3 {
+    font-family: Georgia, serif;
+    color: var(--accent);
+    font-size: 35px;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    text-shadow: 0 0 20px var(--accent);
+}
+
+.server p {
+    color: #c5babb;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+/* JOIN BUTTONS */
+
+.server-button {
+    display: inline-block;
+    background: #08080880;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 15px 28px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.server-button:hover:not(:disabled) {
+    background: var(--accent);
+    color: #080808;
+    box-shadow: 0 0 30px var(--accent);
+}
+
+.server-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ALLIANCE CONNECTION */
+
+.alliance-connection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.connection-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #E04B58,
+        #DCC7A5,
+        transparent
+    );
+}
+
+.alliance-symbol {
+    color: #fff1dc;
+    font-size: 65px;
+    text-shadow:
+        0 0 20px #E04B58,
+        0 0 40px #DCC7A5;
+}
+
+.connection-status {
+    color: #DCC7A5;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* BOTTOM TAGLINE */
+
+.alliance-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 65px;
+    color: #DCC7A5;
+}
+
+.alliance-footer p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+    .alliance-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 50px;
+    }
+
+    .server-emblem {
+        width: 230px;
+        height: 230px;
+    }
+
+    .alliance-connection {
+        max-width: 220px;
+        margin: auto;
+        width: 100%;
+    }
+
+    .system-status {
+        display: none;
+    }
+
+    .brand {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .back-home {
+        font-size: 9px;
+    }
+
+    .alliance-heading h2 {
+        letter-spacing: 2px;
+    }
+
+    .protocol,
+    .alliance-tagline {
+        letter-spacing: 2px;
+    }
+
+    .server h3 {
+        font-size: 28px;
+    }
+}
+
+
+
+/* ECLIPSE COSMIC ANIMATIONS */
+
+/* Rotating orbital rings */
+
+.orbit-ring {
+    animation: allianceRotate 25s linear infinite;
+}
+
+.orbit-ring-secondary {
+    animation: allianceRotateReverse 15s linear infinite;
+}
+
+@keyframes allianceRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes allianceRotateReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+/* Moving cosmic stars */
+
+.cosmic-stars {
+    animation: cosmicDrift 60s linear infinite;
+}
+
+@keyframes cosmicDrift {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 250px -250px;
+    }
+}
+
+/* Alliance symbol pulse */
+
+.alliance-symbol {
+    animation: alliancePulse 3s ease-in-out infinite;
+}
+
+@keyframes alliancePulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+        filter: brightness(1.5);
+    }
+}
+
+/* Energy connection */
+
+.connection-line {
+    position: relative;
+    overflow: hidden;
+}
+
+.connection-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff,
+        transparent
+    );
+    animation: energyFlow 3s linear infinite;
+}
+
+@keyframes energyFlow {
+    from {
+        left: -40%;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+/* Cinematic entrance */
+
+.alliance-heading,
+.server,
+.alliance-connection,
+.alliance-footer {
+    animation: allianceEntrance 1.5s ease-out both;
+}
+
+.nocterra-server {
+    animation-delay: 0.2s;
+}
+
+.astralix-server {
+    animation-delay: 0.4s;
+}
+
+.alliance-connection {
+    animation-delay: 0.6s;
+}
+
+.alliance-footer {
+    animation-delay: 0.8s;
+}
+
+@keyframes allianceEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* HOMEPAGE PARTNERSHIP INTEGRATION */
+
+#partnerships {
+    background: #080808;
+    color: #F2DADA;
+    font-family: Arial, sans-serif;
+    scroll-margin-top: 110px;
+    
+}
+
+#partnerships,
+#partnerships * {
+    box-sizing: border-box;
+}
+
+#partnerships .alliance-heading h2 {
+    color: #F2DADA;
+}
+
+#partnerships .server h3 {
+    color: var(--accent);
+}
+
+@media (max-width: 700px) {
+    #partnerships {
+        padding: 60px 15px;
+    }
+
+    #partnerships .server-emblem {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+/* SMOOTH SECTION TRANSITION */
+
+#partnerships::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(
+        to bottom,
+        #080808 0%,
+        transparent 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* PARTNERSHIP CUSTOM CURSOR */
+
+@media (hover: hover) and (pointer: fine) {
+    #partnerships .server-button,
+    #partnerships .server-button:hover,
+    #partnerships .server-button:active {
+        cursor: none !important;
+    }
+}

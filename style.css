@@ -1908,3 +1908,28 @@ header nav a.active::after {
         padding: 0 15px;
     }
 }
+
+
+/* HIDE WEBSITE SCROLLBAR */
+
+html,
+body {
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* HIDE ALL SCROLLBARS */
+
+* {
+    scrollbar-width: none !important;
+}
+
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
